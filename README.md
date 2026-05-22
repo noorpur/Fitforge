@@ -8,7 +8,7 @@ See [`DATASET.md`](DATASET.md) for the exact ProteinGym data source, assay selec
 
 ## What this repository does
 
-FitForge-Full is designed as a proper research repository, not just a smoke-test demo. It downloads real public ProteinGym deep mutational scanning data, builds mutation and sequence features, tunes multiple model families with Optuna, evaluates repeated held-out splits, trains a seed-diverse deployment committee, and ranks new candidate variants using uncertainty-aware acquisition.
+FitForge-Full downloads real public ProteinGym deep mutational scanning data, builds mutation and sequence features, tunes multiple model families with Optuna, evaluates repeated held-out splits, trains a seed-diverse deployment committee, and ranks new candidate variants using uncertainty-aware acquisition.
 
 The project is clinically and translationally motivated because protein engineering decisions often involve expensive experimental validation. The model is intended to reduce the candidate search space before wet-lab assays. It is not a clinical diagnostic system and does not claim autonomous therapeutic design.
 
