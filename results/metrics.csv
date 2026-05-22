@@ -1,0 +1,2 @@
+spearman,pearson,mae,rmse,auroc_high_fitness,auprc_high_fitness,top10_enrichment_high_fitness,n_train,n_test,best_cv_spearman,n_rows,n_features,n_repeats,n_trials,n_assays
+0.8601646043371416,0.9182022911322554,0.3729758547369154,0.6811163846624448,0.8784024382716049,0.6722515276062648,3.7655555555555553,36000.0,9000.0,0.848259734779212,45000,36,5,150,3

@@ -1,0 +1,50 @@
+project:
+  name: fitforge_full
+  seed: 1337
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+  models_dir: models
+  report_path: reports/analysis_report.md
+  dms_parquet: data/raw/DMS_substitutions.parquet
+  clinical_parquet: data/raw/clinical_substitutions.parquet
+  assay_table: data/processed/assay_summary.csv
+  feature_table: data/processed/proteingym_features.parquet
+  model_path: models/fitness_committee.joblib
+  metrics_path: results/metrics.csv
+  fold_metrics_path: results/fold_metrics.csv
+  predictions_path: results/holdout_predictions.csv
+  ranked_candidates_path: results/ranked_candidates.csv
+
+protein_gym:
+  dms_url: https://proteingym.s3.us-east-2.amazonaws.com/DMS_substitutions.parquet
+  clinical_url: https://proteingym.s3.us-east-2.amazonaws.com/clinical_substitutions.parquet
+  # Use one assay for a strong laptop-friendly run, or several for a broader benchmark.
+  assay_id: auto
+  max_assays: 3
+  min_rows_per_assay: 1500
+  max_rows_per_assay: 15000
+  include_multiple_mutants: true
+
+features:
+  sequence_column_candidates: [mutated_sequence, sequence, mutant_sequence, protein_sequence]
+  mutation_column_candidates: [mutant, mutants, mutation, mutations, aa_substitutions]
+  target_column_candidates: [DMS_score, score, fitness, target, y]
+  assay_column_candidates: [DMS_id, assay, assay_id, protein_name]
+  wildtype_column_candidates: [target_seq, wildtype_sequence, wt_sequence]
+  use_sequence_composition: true
+  use_mutation_descriptors: true
+  use_assay_onehot: true
+
+training:
+  n_trials: 80
+  n_repeats: 3
+  test_size: 0.2
+  validation_size: 0.2
+  models: [hist_gradient_boosting, random_forest, extra_trees, elastic_net]
+  optimize_metric: spearman
+  committee_size: 8
+  acquisition_beta: 0.75
+  high_fitness_quantile: 0.80

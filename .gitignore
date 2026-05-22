@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Downloaded benchmark data; regenerate with scripts/download_proteingym.sh
+data/raw/*.parquet
+data/raw/*.zip
+data/raw/*.csv
+
+# Generated intermediate features; regenerate with scripts/run_full_pipeline.sh
+data/processed/*.parquet
+data/processed/*.csv
+
+# Optional large embedding caches
+embeddings/
+*.npy
+*.npz
+
+# Logs
+*.log
+
+# Large generated artifacts
+models/*.joblib
+data/raw/*
+data/processed/*.parquet
+data/processed/*.csv
+
+# Python/cache
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.DS_Store
+
+# Large generated artifacts
+models/*.joblib
+data/raw/*
+data/processed/*.parquet
+data/processed/*.csv
+
+# Python/cache/local
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.DS_Store
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+!results/.gitkeep
+
+# Keep directory placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+!results/.gitkeep
